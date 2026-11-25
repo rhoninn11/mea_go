@@ -1,0 +1,3 @@
+Translate the following text into {{.TARGET_LANG}}. Note that you should only output the translated result without any additional explanation:
+
+{{.TEXT}}

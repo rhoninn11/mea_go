@@ -14,7 +14,7 @@ import (
 	"github.com/openai/openai-go/v3/option"
 )
 
-const cmd = "./llama/llama-server --port 8080 --host 0.0.0.0 -lv 3 -ngl 99 -c 4096 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.00 -fa on -m ./gguf/HY-MT2-7B-Q8_0.gguf"
+const cmd = "./llama/llama-server --port 8080 --host 0.0.0.0 -lv 3 -ngl 0 -c 4096 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.00 -fa on -m ./gguf/HY-MT2-7B-Q8_0.gguf"
 
 func main() {
 	ctx, _ := context.WithCancel(context.Background())
@@ -22,8 +22,11 @@ func main() {
 	argv := strings.Split(cmd, " ")
 	cmdol := exec.CommandContext(ctx, argv[0], argv[1:]...)
 	cmdol.Dir = "../ai"
-	cmdol.Stderr = os.Stdout
-	cmdol.Stdout = os.Stdout
+
+	var redirct io.Writer
+	// redirct = os.Stdout
+	cmdol.Stderr = redirct
+	cmdol.Stdout = redirct
 
 	if err := cmdol.Start(); err != nil {
 		fmt.Printf("!!! start error | %s\n", err.Error())
@@ -62,28 +65,19 @@ func submain() error {
 	)
 	fmt.Printf("+++ befoere models\n")
 
-	pag, err := aiClient.Models.List(context.Background())
-	if err != nil {
-		return err
-	}
-
-	for i, d := range pag.Data {
-		fmt.Printf("model %d: %v\n", i, d)
-	}
-	fmt.Printf("+++ after models\n")
-
 	stream := aiClient.Chat.Completions.NewStreaming(context.Background(), openai.ChatCompletionNewParams{
 		Messages: []openai.ChatCompletionMessageParamUnion{
-			openai.SystemMessage("be respectful and curious"),
-			openai.UserMessage("jak się się mówi na kiełasę w niemczech, a jak się mówi w wietnami (fonetycznie)?"),
+			// TODO: use asset with template for Hy
+			openai.UserMessage("ok so you are teling stories?"),
 		},
 	})
 
 	for stream.Next() {
 		chunk := stream.Current()
 		token := chunk.Choices[0].Delta.Content
-		fmt.Printf("+ %s\n", token)
+		fmt.Printf("%s", token)
 	}
+	fmt.Printf("\n")
 
 	return nil
 }

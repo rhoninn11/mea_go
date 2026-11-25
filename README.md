@@ -14,3 +14,10 @@ TODO:
 - left/right jumping in previev mode
 - prompt preservetion
 - local translation with gemma
+
+### build llama.cpp on hip
+```
+HIPCXX="$(hipconfig -l)/clang" HIP_PATH="$(hipconfig -R)" \
+    cmake -S . -B build -DGGML_HIP=ON -DGPU_TARGETS=gfx1030 -DCMAKE_BUILD_TYPE=Release \
+    && cmake --build build --config Release -- -j 16
+```
