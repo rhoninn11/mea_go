@@ -27,3 +27,10 @@ CREATE TABLE world_secrets (
     place_ref INT NOT NULL REFERENCES places(id),
     mystery   TEXT NOT NULL
 );
+
+INSERT INTO places ("name", "about")
+VALUES 
+    ('srodjaskinie_krasowe', 'to tu rozbujnicy mają swoją kryjówkę'),
+    ('za_rzeczka', 'tam znajduje się wejście do jaskini'),
+    ('polna_drog', 'biegnie trochę wzdłuż rzeczki, generalnie można dotrzeć nią do wioski'),
+    ('zasmolnice', 'mała wioska, w kórej rozpoczyna się ta historyjka, a ma jedynie 12 chałup ');
