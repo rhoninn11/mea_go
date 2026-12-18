@@ -1,6 +1,10 @@
+volumes:
+  pgdata:
+
 services:
   db:
-    image: postgres:17
+    build: ./
+    image: pg_spot
     environment:
       POSTGRES_USER: app
       POSTGRES_PASSWORD: app
@@ -9,7 +13,4 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./sql:/docker-entrypoint-initdb.d
-
-volumes:
-  pgdata:
+      - ./sql_pg:/docker-entrypoint-initdb.d
